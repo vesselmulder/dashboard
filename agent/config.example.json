@@ -1,0 +1,158 @@
+{
+  "backend": {
+    "api_url": "https://seu-app.up.railway.app",
+    "name": "seu-apelido",
+    "code": "seu-codigo",
+    "config_ini_path": "",
+    "offline_relog_enabled": true,
+    "offline_reads_to_relog": 2
+  },
+  "game": {
+    "executable_path": "C:\\Path\\To\\YourGame.exe",
+    "process_name": null,
+    "working_directory": null,
+    "resize_window": true,
+    "window_width": 1280,
+    "window_height": 720,
+    "arguments": [
+      "-screen-width",
+      "1280",
+      "-screen-height",
+      "720",
+      "-screen-fullscreen",
+      "0"
+    ],
+    "window_title_hint": null
+  },
+  "account": {
+    "username": "your-account",
+    "password": "your-password",
+    "remember": false,
+    "click_another_account_first": true,
+    "use_memory_button_press": false,
+    "scroll_to_another_account": true
+  },
+  "selection": {
+    "server": {
+      "name": null,
+      "code": null,
+      "index": null
+    },
+    "character": {
+      "name": null,
+      "slot": null,
+      "index": 0
+    }
+  },
+  "automation": {
+    "start_helper": true,
+    "require_chat_enabled": false,
+    "close_after_flow": false,
+    "helper_settle_seconds": 1.5,
+    "chat_open_delay_seconds": 0.35,
+    "chat_send_delay_seconds": 0.12,
+    "chat_command_delay_seconds": 1.0,
+    "server_entry_budget_seconds": 300,
+    "vip_server_names": ["Sv14", "Sv15", "Sv16", "Sv17", "Sv18"],
+    "chat_commands": [
+      {"enabled": false, "text": "/dropstars"},
+      {"enabled": false, "text": "/re auto 1807"},
+      {"enabled": true, "text": "/offattack"}
+    ]
+  },
+  "memory": {
+    "gameassembly_module": "GameAssembly.dll",
+    "allow_write": false,
+    "allow_remote_calls": false,
+    "type_info_rvas": {
+      "Mega.MLoginUI": 88157624,
+      "Mega.Game": 88327288
+    },
+    "method_rvas": {
+      "UnityEngine.UI.Button.Press": 73196624,
+      "UnityEngine.Events.UnityEvent.Invoke": 72384112
+    }
+  },
+  "input": {
+    "design_width": 1280,
+    "design_height": 720,
+    "click_delay_seconds": 0.15,
+    "field_focus_delay_seconds": 0.25,
+    "login_form": {
+      "another_account": [235, 646],
+      "another_account_use_visual_detection": true,
+      "another_account_visual_region": [60, 540, 420, 705],
+      "save_visual_debug_screenshots": false,
+      "visual_debug_dir": "logs",
+      "account_list_use_window_messages": true,
+      "account_list_allow_physical_fallback": false,
+      "account_list_use_drag": false,
+      "account_list_require_physical_hover": true,
+      "account_list_use_physical_wheel": true,
+      "another_account_use_physical_click": true,
+      "account_list_scroll_anchor": [235, 470],
+      "account_list_drag_start": [235, 665],
+      "account_list_drag_end": [235, 285],
+      "account_list_drag_attempts": 4,
+      "account_list_columns": 2,
+      "account_list_visible_rows": 7,
+      "account_list_scroll_notches_per_row": -6,
+      "account_list_min_scroll_notches": -10,
+      "account_list_max_scroll_notches": -120,
+      "account_list_force_bottom_scroll_notches": -80,
+      "account_list_retry_scroll_notches": -20,
+      "account_list_scroll_extra_rows": 10,
+      "account_list_scroll_pulse_notches": -6,
+      "account_list_scroll_pulse_delay_seconds": 0.04,
+      "account_list_scroll_settle_seconds": 0.5,
+      "account_list_click_attempts": 3,
+      "another_account_click_sweep": [[235, 646]],
+      "username": [240, 301],
+      "password": [240, 350],
+      "remember": [70, 391],
+      "enter": [335, 410]
+    },
+    "server_list": {
+      "first_item": [235, 198],
+      "row_height": 43,
+      "visible_rows": 10,
+      "scroll_anchor": [382, 430],
+      "scroll_notches_per_row": -3,
+      "scroll_pulse_notches": -4,
+      "scroll_pulse_delay_seconds": 0.04,
+      "scroll_settle_seconds": 0.4,
+      "confirm_with_enter": true
+    },
+    "character_list": {
+      "slot_points": {
+        "0": [960, 110]
+      },
+      "first_item": [960, 110],
+      "row_height": 78,
+      "entry_button": [1110, 650],
+      "select_delay_seconds": 0.5,
+      "entry_delay_seconds": 0.2,
+      "entry_wait_after_action_seconds": 4.0,
+      "entry_use_button_fallback": false,
+      "entry_try_enter_fallback": false,
+      "entry_try_extra_slot_click_fallback": true,
+      "double_click_gap_seconds": 0.12,
+      "confirm_with_enter": false
+    }
+  },
+  "timeouts": {
+    "process_start_seconds": 30,
+    "window_seconds": 30,
+    "gameassembly_seconds": 300,
+    "mloginui_seconds": 90,
+    "loading_seen_seconds": 60,
+    "login_screen_seconds": 120,
+    "login_form_seconds": 30,
+    "server_list_seconds": 120,
+    "lobby_seconds": 120,
+    "game_ui_seconds": 180,
+    "state_poll_seconds": 0.25,
+    "inspect_ready_seconds": 60
+  },
+  "debug": true
+}

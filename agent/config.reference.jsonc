@@ -1,0 +1,215 @@
+// ============================================================================
+//  config.reference.jsonc — REFERENCIA COMENTADA do config.json
+// ============================================================================
+//  Este arquivo NAO e lido pelo agente. Ele documenta cada campo do config.json.
+//  O config.json real precisa ser JSON PURO (sem // comentarios), porque o agente
+//  o le com json.load. Para criar o seu: copie config.example.json para
+//  config.json e edite os valores. Use este arquivo so como dicionario de campos.
+//
+//  Valores entre <> sao exemplos a substituir. "px" = coordenada na base de
+//  desenho 1280x720 (o agente converte para o tamanho real da janela).
+// ============================================================================
+{
+  // --- backend: conexao com o Dashboard (usado so pelo comando "agent") ---
+  "backend": {
+    "api_url": "https://seu-app.up.railway.app", // URL do backend, sem barra final. http so e aceito em localhost.
+    "name": "seu-apelido",                       // apelido do dono (o mesmo do painel).
+    "code": "seu-codigo",                        // codigo do dono. Usado so no 1o login; depois fica um token cifrado (DPAPI) em %LOCALAPPDATA%\Dashboard e o code pode ser removido daqui.
+    "config_ini_path": "",                       // caminho do config.ini do launcher. Vazio = autodetecta.
+    "offline_relog_enabled": true,               // gatilho 2: relogar contas que cairem offline sem ser por morte.
+    "offline_reads_to_relog": 2                  // leituras seguidas offline (no /dashboard/live) antes de relogar.
+  },
+
+  // --- game: como abrir/achar a janela do jogo ---
+  "game": {
+    "executable_path": "C:\\Caminho\\Para\\MEGAMU.exe", // .exe que inicia o jogo/launcher (use \\ duplo).
+    "process_name": null,        // nome do processo real do jogo. null = usa o nome do .exe. Preencha se o launcher abre outro .exe.
+    "working_directory": null,   // pasta de trabalho ao iniciar. null = pasta do .exe.
+    "resize_window": true,       // forca a janela para window_width x window_height ao entrar.
+    "window_width": 1280,        // largura alvo da area interna do jogo.
+    "window_height": 720,        // altura alvo da area interna do jogo.
+    "arguments": [               // argumentos passados ao .exe (tenta abrir 1280x720 sem fullscreen).
+      "-screen-width", "1280",
+      "-screen-height", "720",
+      "-screen-fullscreen", "0"
+    ],
+    "window_title_hint": null    // texto opcional no titulo para achar a janela certa (se o jogo abrir varias).
+  },
+
+  // --- account: dados digitados no formulario de login ---
+  //  No modo "agent" estes campos sao preenchidos automaticamente por conta;
+  //  no modo "run" (1 conta) voce os preenche aqui.
+  "account": {
+    "username": "<login-da-conta>",      // login digitado no campo usuario.
+    "password": "<senha-da-conta>",      // senha digitada no campo senha (no modo agent vem do store local cifrado).
+    "remember": false,                   // estado desejado do checkbox "Lembrar de mim". false = sempre desmarcar.
+    "click_another_account_first": true, // abre o formulario mesmo quando a 1a tela mostra contas salvas.
+    "use_memory_button_press": false,    // EXPERIMENTAL/PERIGOSO: aciona "Outra conta" via chamada IL2CPP (pode crashar). Deixe false.
+    "scroll_to_another_account": true    // rola a lista de contas ate achar o botao "Adicionar outra conta".
+  },
+
+  // --- selection: qual servidor/personagem escolher (prioridade nome > codigo/slot > indice) ---
+  "selection": {
+    "server": {
+      "name": "Sv1",   // nome (ou parte) do servidor na lista. Ex.: "Sv18".
+      "code": null,    // codigo interno do servidor (numero), se souber.
+      "index": null    // posicao na lista (0 = primeiro). Deixe null para usar nome/codigo.
+    },
+    "character": {
+      "name": "<nome-do-personagem>", // nome exato do personagem que deve entrar.
+      "slot": null,                   // slot interno (UserAccount.CharacterInfo.Slot), se souber.
+      "index": 0                      // posicao na lista (0 = primeiro).
+    }
+  },
+
+  // --- automation: o que fazer depois de entrar no jogo ---
+  "automation": {
+    "start_helper": true,            // pressiona HOME para abrir/iniciar o Helper.
+    "require_chat_enabled": false,   // se true, exige validacao estrita do chat antes de seguir.
+    "close_after_flow": false,       // fecha a janela do jogo ao terminar (mantenha false em teste).
+    "helper_open_delay_seconds": 1.0, // espera ANTES do HOME (cliente pode nao aceitar o hotkey logo apos a UI subir). Suba se o helper nao abrir.
+    "helper_key_hold_seconds": 0.06, // tempo que o HOME fica pressionado (hotkey lido por frame pode perder um toque instantaneo).
+    "helper_settle_seconds": 1.5,    // espera apos o HOME antes do 1o comando (evita perder o 1o comando enquanto o helper abre).
+    "chat_open_delay_seconds": 0.35, // espera apos abrir o chat (Enter) antes de digitar.
+    "chat_send_delay_seconds": 0.12, // espera apos digitar antes de enviar (Enter).
+    "chat_command_delay_seconds": 1.0, // pausa entre um comando e o proximo.
+    "server_entry_budget_seconds": 300, // servidor cheio/conexao: re-tenta entrar por ate este tempo antes de devolver a conta pra fila.
+    "vip_server_names": ["Sv14", "Sv15", "Sv16", "Sv17", "Sv18"], // se o servidor-alvo estiver aqui e indisponivel -> conta sem VIP (pula + avisa).
+    // chat_commands: lista ORDENADA de comandos digitados no chat. Cada um liga/
+    // desliga separadamente (enabled) e tem texto editavel. Sao enviados de cima
+    // para baixo. /offattack deve ser o ULTIMO, pois volta para a tela de login.
+    // status (opcional): lista de status_geral em que o comando vale (ex.:
+    // ["farm - elemental"]). Vazio/ausente = enviado em TODOS os status. O status
+    // vem do backend no relog; em run/Testar (sem status) comandos com filtro sao
+    // pulados.
+    "chat_commands": [
+      {"enabled": false, "text": "/dropstars", "status": ["farm - elemental"]},
+      {"enabled": false, "text": "/re auto 1807", "status": []},
+      {"enabled": true,  "text": "/offattack", "status": []}
+    ]
+  },
+
+  // --- memory: leitura IL2CPP. RVAs sao somados a base(GameAssembly.dll). ---
+  //  CALIBRACAO: muda a cada build do jogo. Regerar com Il2CppDumper (ver
+  //  docs/implementation-guide.md). Usuario comum nao mexe aqui.
+  "memory": {
+    "gameassembly_module": "GameAssembly.dll", // modulo Unity a aguardar e usar como base de RVA.
+    "allow_write": false,        // permite escrita em memoria. PERIGOSO. Deixe false.
+    "allow_remote_calls": false, // permite chamar metodos via thread remota (crasha). Deixe false.
+    "type_info_rvas": {          // RVA do TypeInfo de cada classe (decimal).
+      "Mega.MLoginUI": 88157624, // 0x05412DB8 no dump atual.
+      "Mega.Game": 88327288      // 0x0543C478 no dump atual.
+    },
+    "method_rvas": {             // RVA de metodos (so usados se allow_remote_calls=true).
+      "UnityEngine.UI.Button.Press": 73196624,        // 0x045CE450
+      "UnityEngine.Events.UnityEvent.Invoke": 72384112 // 0x04507E70
+    }
+  },
+
+  // --- input: coordenadas (base 1280x720) e parametros de clique/scroll ---
+  //  CALIBRACAO por build/resolucao. Usuario comum nao mexe aqui.
+  "input": {
+    "design_width": 1280,            // largura da base de desenho das coordenadas.
+    "design_height": 720,            // altura da base de desenho das coordenadas.
+    "click_delay_seconds": 0.15,     // pausa apos cada clique.
+    "field_focus_delay_seconds": 0.25, // pausa apos clicar num campo antes de digitar.
+
+    // login_form: tela de login + lista de contas salvas.
+    "login_form": {
+      "another_account": [235, 646],                 // px do botao "Adicionar outra conta" (fallback se a visao falhar).
+      "another_account_use_visual_detection": true,  // acha o botao por imagem (cor azul) apos rolar.
+      "another_account_visual_region": [60, 250, 420, 705], // regiao [x1,y1,x2,y2]: painel inteiro (poucas contas = botao alto; muitas = baixo). O detector distingue o botao dos cartoes pela coluna central solida.
+      "save_visual_debug_screenshots": false,        // salva prints de debug em visual_debug_dir.
+      "visual_debug_dir": "logs",                    // pasta dos prints de debug.
+      "account_list_use_window_messages": true,      // tenta interagir por mensagens de janela (sem mover o mouse).
+      "account_list_allow_physical_fallback": false, // permite mouse fisico na ultima tentativa (risco de selecionar conta).
+      "account_list_use_drag": false,                // rola a lista por arrasto (desligado por seguranca).
+      "account_list_require_physical_hover": true,   // move o mouse real para cima da lista antes do wheel.
+      "account_list_use_physical_wheel": true,       // usa wheel fisico (SendInput) na lista de contas.
+      "another_account_use_physical_click": true,    // clica o botao com mouse real (Unity aceita melhor que mensagem).
+      "account_list_scroll_anchor": [235, 470],      // px onde posicionar o cursor para rolar a lista.
+      "account_list_drag_start": [235, 665],         // px inicio do arrasto (se use_drag=true).
+      "account_list_drag_end": [235, 285],           // px fim do arrasto (se use_drag=true).
+      "account_list_drag_attempts": 4,               // qtd de arrastos (se use_drag=true).
+      "account_list_columns": 2,                     // colunas de contas por linha na tela.
+      "account_list_visible_rows": 7,                // linhas visiveis antes de precisar rolar.
+      // Geometria do grid (coords cliente 1280x720) para CALCULAR o ponto do botao
+      // "Outra Conta" pelo nº de contas (lido da memoria): botao = logo abaixo da
+      // ultima linha. Se rows > visible_rows, cai no fluxo de rolagem+visao.
+      "account_list_grid_first_row_y": 220,          // Y do topo da 1a linha de cartoes.
+      "account_list_grid_card_height": 48,           // altura de um cartao.
+      "account_list_grid_row_spacing": 10,           // espaco vertical entre linhas.
+      "account_list_button_gap": 18,                 // espaco entre a lista e o botao.
+      "account_list_button_height": 48,              // altura do botao "Outra Conta".
+      "account_list_grid_center_x": 235,             // centro X do painel/botao.
+      "account_list_scroll_notches_per_row": -6,     // notches de wheel por linha (negativo = rola p/ baixo).
+      "account_list_min_scroll_notches": -10,        // limite minimo de scroll.
+      "account_list_max_scroll_notches": -120,       // limite maximo de scroll.
+      "account_list_force_bottom_scroll_notches": -80, // scroll garantido ate o fundo.
+      "account_list_retry_scroll_notches": -20,      // scroll extra entre tentativas de clique.
+      "account_list_scroll_extra_rows": 10,          // linhas extras de margem ao calcular o scroll.
+      "account_list_scroll_pulse_notches": -6,       // tamanho de cada pulso de wheel (dividir evita o Unity ignorar delta grande).
+      "account_list_scroll_pulse_delay_seconds": 0.04, // pausa entre pulsos de wheel (menor = mais rapido).
+      "account_list_scroll_settle_seconds": 0.5,     // pausa apos rolar, antes de clicar.
+      "account_list_click_attempts": 3,              // tentativas de clicar no botao "Outra conta".
+      "another_account_click_sweep": [[235, 646]],   // pontos alternativos de clique do botao (fallback).
+      "username": [240, 301], // px do campo USUARIO.
+      "password": [240, 350], // px do campo SENHA.
+      "remember": [70, 391],  // px do checkbox "Lembrar de mim".
+      "enter": [335, 410]     // px do botao LOGIN/Entrar.
+    },
+
+    // server_list: tela de selecao de servidor.
+    "server_list": {
+      "first_item": [235, 198],        // px do 1o servidor da lista (topo).
+      "row_height": 43,                // altura (px) entre uma linha de servidor e a seguinte.
+      "visible_rows": 10,              // quantas linhas de servidor cabem na tela.
+      "scroll_anchor": [382, 430],     // px onde posicionar o cursor para rolar a lista de servidores.
+      "scroll_notches_per_row": -3,    // notches de wheel por linha de servidor.
+      "scroll_pulse_notches": -4,      // tamanho de cada pulso de wheel.
+      "scroll_pulse_delay_seconds": 0.04, // pausa entre pulsos (menor = mais rapido).
+      "scroll_settle_seconds": 0.4,    // pausa apos rolar, antes de clicar.
+      "confirm_with_enter": true       // pressiona Enter apos clicar no servidor.
+    },
+
+    // character_list: tela de selecao de personagem.
+    "character_list": {
+      "slot_points": {"0": [960, 110]}, // px por slot (vence o calculo por linha). "0" = slot 0.
+      "first_item": [960, 110],         // px do 1o card de personagem.
+      "row_height": 78,                 // altura (px) entre cards de personagem.
+      "visible_rows": 7,                // cards visiveis antes de precisar rolar.
+      "scroll_anchor": [1035, 360],     // px sobre os cards p/ posicionar o cursor antes do wheel.
+      "scroll_pulse_notches": -3,       // notches por pulso de scroll (negativo = p/ baixo).
+      "scroll_pulse_delay_seconds": 0.04, // pausa entre pulsos de scroll.
+      "scroll_settle_seconds": 0.4,     // pausa apos rolar antes de clicar.
+      "entry_button": [1110, 650],      // px do botao de entrar (fallback).
+      "select_delay_seconds": 0.5,      // pausa apos clicar para selecionar.
+      "entry_delay_seconds": 0.2,       // pausa entre o 1o e o 2o clique (entrar).
+      "entry_wait_after_action_seconds": 4.0, // espera o GameUI apos clicar para entrar.
+      "entry_use_button_fallback": false,     // usa o botao de entrar em vez do duplo clique.
+      "entry_try_enter_fallback": false,      // tenta Enter como fallback para entrar.
+      "entry_try_extra_slot_click_fallback": true, // tenta clique extra no slot como fallback.
+      "double_click_gap_seconds": 0.12,       // intervalo do duplo clique.
+      "confirm_with_enter": false             // pressiona Enter apos selecionar o personagem.
+    }
+  },
+
+  // --- timeouts: limites de espera (segundos) para cada etapa ---
+  "timeouts": {
+    "process_start_seconds": 30,   // espera o processo do jogo iniciar.
+    "window_seconds": 30,          // espera a janela principal aparecer.
+    "gameassembly_seconds": 300,   // espera o GameAssembly.dll carregar (launcher -> jogo).
+    "mloginui_seconds": 90,        // espera o MLoginUI.Instance (tela de login) existir.
+    "loading_seen_seconds": 60,    // espera observar o estado LOADING inicial.
+    "login_screen_seconds": 120,   // espera a tela de login ficar utilizavel.
+    "login_form_seconds": 30,      // espera o formulario de login abrir.
+    "server_list_seconds": 120,    // espera a lista de servidores.
+    "lobby_seconds": 120,          // espera o lobby/personagens.
+    "game_ui_seconds": 180,        // espera o GameUI (entrou no jogo).
+    "state_poll_seconds": 0.25,    // intervalo de leitura do estado de login.
+    "inspect_ready_seconds": 60    // espera a memoria ficar pronta no modo inspect.
+  },
+
+  // --- debug: liga logs detalhados de diagnostico ---
+  "debug": true
+}

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# SQLite database
+backend/data/*.db
+
+# Backups
+backend/data/backups/*.db
+
+# Binario do agente publicado localmente (em producao vai num Volume Railway)
+backend/data/downloads/
+
+# Node
+node_modules/
+dist/
+
+# IDE
+.vscode/
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Copia local do cliente MEGAMU (MEGAMU.exe/GameAssembly.dll/Data/...) usada como
+# alvo de teste do agente -> binarios gigantes, nunca versionar. So a raiz do repo.
+/bin/
+
+# Agent - arquivos locais/sensíveis
+# config.json carrega api_url/apelido/codigo do dono -> nunca versionar.
+agent/config.json
+agent/logs/
+agent/server_url.txt
+agent/bin/
+agent/build/
+agent/dist/
+agent/*.spec
+# Dumps IL2CPP (gigantes) usados so para recalibrar offsets
+agent/*il2cppdump*/
+agent/GameAssembly_il2cppdump_*/
+# Idem, mas na raiz do repo (Il2CppDumper costuma extrair aqui)
+*il2cppdump*/
+GameAssembly_il2cppdump_*/
+agent/*.log
+agent/*.pfx
+agent/*.p12
+*.pfx
+*.p12
+
+# Claude
+.claude/settings.local.json

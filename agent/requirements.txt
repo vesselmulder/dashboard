@@ -1,0 +1,7 @@
+# Motor de relog por memoria (IL2CPP): WinAPI via ctypes (stdlib) e urllib (stdlib).
+# Dependencias de terceiros minimas:
+Pillow==12.2.0        # visual_fallback (deteccao de botao por imagem) + icone do system tray
+cryptography==46.0.7  # fallback de cifra do store local fora do Windows (DPAPI cobre o Windows)
+customtkinter==5.2.2  # GUI nativa (tema dark) do agente
+pystray==0.19.5       # icone na bandeja (system tray); opcional, a GUI funciona sem ele
+pyinstaller==6.19.0   # empacotamento do .exe (build-gui.bat)

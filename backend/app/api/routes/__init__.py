@@ -1,0 +1,16 @@
+from app.api.routes.admin import router as admin_router
+from app.api.routes.agent import router as agent_router
+from app.api.routes.auth import router as auth_router
+from app.api.routes.accounts import router as accounts_router
+from app.api.routes.boss_log import router as boss_log_router
+from app.api.routes.categories import router as categories_router
+from app.api.routes.character_category_config import router as character_category_config_router
+from app.api.routes.character_registry import router as character_registry_router
+from app.api.routes.character_transitions import router as character_transitions_router
+from app.api.routes.characters import router as characters_router
+from app.api.routes.dashboard import router as dashboard_router
+from app.api.routes.downloads import router as downloads_router
+from app.api.routes.events import router as events_router
+from app.api.routes.offattack import router as offattack_router
+from app.api.routes.settings import router as settings_router
+from app.api.routes.storage_profiles import router as storage_profiles_router
